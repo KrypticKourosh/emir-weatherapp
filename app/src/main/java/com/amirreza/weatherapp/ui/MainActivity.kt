@@ -13,9 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -43,7 +41,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Set the layout direction for the entire app to Right-to-Left
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 WeatherappTheme {
                     Box(
@@ -73,15 +70,14 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            // Changed: Reduced top padding to move the title higher
+            .padding(top = 32.dp, start = 16.dp, end = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Top
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         SearchSection(onSearch = { city ->
             viewModel.fetchWeather(city)
         })
-
-        Spacer(modifier = Modifier.height(32.dp))
 
         AnimatedContent(
             targetState = weatherState,
