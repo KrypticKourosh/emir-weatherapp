@@ -9,28 +9,32 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-
 class WeatherViewModel : ViewModel() {
 
     private val repository = WeatherRepository(RetrofitInstance.api)
-
     private val _weatherState = MutableStateFlow<WeatherUiState>(WeatherUiState.Empty)
     val weatherState: StateFlow<WeatherUiState> = _weatherState
 
     private val apiKey = "f45ac5892f8cecc1cd09035544542f54"
 
-
     fun fetchWeather(city: String) {
-        _weatherState.value = WeatherUiState.Loading
+        // 1. Trim whitespace from the input city string.
+        val cleanCity = city.trim()
 
+        // 2. Perform the blank check here instead of in the UI.
+        if (cleanCity.isBlank()) {
+            return
+        }
+
+        _weatherState.value = WeatherUiState.Loading
         viewModelScope.launch {
             try {
-                val response = repository.getWeather(city, apiKey)
-
-                _weatherState.value = WeatherUiState.Success(response, city)
-
+                // 3. Use the cleaned city name for the API call.
+                val response = repository.getWeather(cleanCity, apiKey)
+                // 4. Use the cleaned city name for the success state.
+                _weatherState.value = WeatherUiState.Success(response, cleanCity)
             } catch (e: Exception) {
-                _weatherState.value = WeatherUiState.Error("خطا در دریافت اطلاعات: ${e.message}")
+                _weatherState.value = WeatherUiState.Error("Failed to fetch data: ${e.message}")
             }
         }
     }

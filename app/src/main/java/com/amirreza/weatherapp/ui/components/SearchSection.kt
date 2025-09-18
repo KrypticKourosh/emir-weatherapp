@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.amirreza.weatherapp.ui.theme.persianFontFamily
 
-@OptIn(ExperimentalComposeUiApi::class) // Required for LocalSoftwareKeyboardController
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SearchSection(onSearch: (String) -> Unit) {
     var city by remember { mutableStateOf("") }
-    val keyboardController = LocalSoftwareKeyboardController.current // Controller to hide the keyboard
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -78,15 +78,12 @@ fun SearchSection(onSearch: (String) -> Unit) {
                 focusedIndicatorColor = Color.White,
                 unfocusedIndicatorColor = Color.LightGray,
             ),
-            // Added: Tell the keyboard to show a "Search" button
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            // Added: Define the action to perform when the keyboard's search button is pressed
             keyboardActions = KeyboardActions(
                 onSearch = {
-                    if (city.isNotBlank()) {
-                        onSearch(city)
-                        keyboardController?.hide() // Hide the keyboard
-                    }
+                    // Removed: The "isNotBlank" check is now in the ViewModel
+                    onSearch(city)
+                    keyboardController?.hide()
                 }
             ),
             trailingIcon = {
@@ -96,10 +93,9 @@ fun SearchSection(onSearch: (String) -> Unit) {
                     tint = Color.White,
                     modifier = Modifier
                         .clickable {
-                            if (city.isNotBlank()) {
-                                onSearch(city)
-                                keyboardController?.hide() // Also hide keyboard on icon click
-                            }
+                            // Removed: The "isNotBlank" check is now in the ViewModel
+                            onSearch(city)
+                            keyboardController?.hide()
                         }
                         .graphicsLayer(scaleX = -1f)
                 )
