@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -46,12 +47,12 @@ fun SearchSection(onSearch: (String) -> Unit) {
         OutlinedTextField(
             value = city,
             onValueChange = { city = it },
-            // 1. Label text changed
             label = { Text("نام شهر") },
-            // 2. Placeholder parameter added
             placeholder = { Text("مثال: تهران") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            // Changed: Added shape for rounder corners
+            shape = RoundedCornerShape(16.dp),
             textStyle = TextStyle(
                 fontFamily = persianFontFamily,
                 color = Color.White,
@@ -74,10 +75,16 @@ fun SearchSection(onSearch: (String) -> Unit) {
         Button(
             onClick = { if (city.isNotBlank()) onSearch(city) },
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF39C12)),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFE0B2)),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
-            Text("جستجو", fontFamily = persianFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = "جستجو",
+                fontFamily = persianFontFamily,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF004D40)
+            )
         }
     }
 }

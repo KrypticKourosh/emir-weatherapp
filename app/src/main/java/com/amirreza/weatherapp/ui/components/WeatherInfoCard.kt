@@ -49,28 +49,28 @@ fun WeatherInfoCard(data: WeatherResponse, city: String) {
         visible = visible,
         enter = fadeIn(animationSpec = tween(500)) + slideInVertically(initialOffsetY = { it / 2 }),
     ) {
-        val cardShape = RoundedCornerShape(20.dp) // Define shape once to reuse
+        val cardShape = RoundedCornerShape(20.dp)
 
         Card(
             shape = cardShape,
             colors = CardDefaults.cardColors(
-                containerColor = Color.Transparent // Keep the background transparent
+                containerColor = Color.Transparent
             ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
-                // This is the new border modifier
                 .border(
-                    width = 1.dp, // Same thickness as OutlinedTextField
-                    brush = Brush.verticalGradient( // Creates the gradient effect
+                    // Changed: Border is now thicker
+                    width = 2.dp,
+                    brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.6f), // More solid at the top
-                            Color.White.copy(alpha = 0.2f)  // Fades at the bottom
+                            Color.White.copy(alpha = 0.6f),
+                            Color.White.copy(alpha = 0.2f)
                         )
                     ),
-                    shape = cardShape // IMPORTANT: Border shape must match card shape
+                    shape = cardShape
                 ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp) // Keep elevation at 0
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Column(
                 modifier = Modifier.padding(vertical = 24.dp, horizontal = 24.dp),

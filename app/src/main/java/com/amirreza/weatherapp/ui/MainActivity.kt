@@ -47,10 +47,11 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxSize()
                             .background(
+                                // Changed: Updated gradient to a teal/turquoise palette
                                 Brush.verticalGradient(
                                     colors = listOf(
-                                        Color(0xFF3A7BD5),
-                                        Color(0xFF004E92)
+                                        Color(0xFF26A69A), // Medium Teal
+                                        Color(0xFF004D40)  // Dark Teal
                                     )
                                 )
                             )
@@ -64,13 +65,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun WeatherScreen(viewModel: WeatherViewModel) {
+fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
     val weatherState by viewModel.weatherState.collectAsState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            // Changed: Reduced top padding to move the title higher
             .padding(top = 32.dp, start = 16.dp, end = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(24.dp)
