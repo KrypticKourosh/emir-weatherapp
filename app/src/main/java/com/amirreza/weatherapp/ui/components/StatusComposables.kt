@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.amirreza.weatherapp.ui.theme.persianFontFamily
 
 @Composable
 fun ShimmerLoadingCard() {
@@ -81,7 +82,7 @@ fun ErrorMessage(message: String) {
     Text(
         text = message,
         color = Color(0xFFFADBD8),
-        style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+        style = TextStyle(fontFamily = persianFontFamily, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
         modifier = Modifier.padding(16.dp)
     )
 }
@@ -91,7 +92,7 @@ fun InfoMessage(message: String) {
     Text(
         text = message,
         color = Color.White.copy(alpha = 0.8f),
-        style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+        style = TextStyle(fontFamily = persianFontFamily, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
         modifier = Modifier.padding(16.dp)
     )
 }

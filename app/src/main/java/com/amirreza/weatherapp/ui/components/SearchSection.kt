@@ -20,8 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.amirreza.weatherapp.ui.theme.persianFontFamily
 
 @Composable
 fun SearchSection(onSearch: (String) -> Unit) {
@@ -32,16 +34,30 @@ fun SearchSection(onSearch: (String) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Weather App 🌦️",
-            style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White),
+            text = "اپلیکیشن آب و هوا 🌦️",
+            style = TextStyle(
+                fontFamily = persianFontFamily,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            ),
             modifier = Modifier.padding(bottom = 16.dp)
         )
         OutlinedTextField(
             value = city,
             onValueChange = { city = it },
-            label = { Text("e.g., Tehran") },
+            // 1. Label text changed
+            label = { Text("نام شهر") },
+            // 2. Placeholder parameter added
+            placeholder = { Text("مثال: تهران") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            textStyle = TextStyle(
+                fontFamily = persianFontFamily,
+                color = Color.White,
+                fontSize = 18.sp,
+                textAlign = TextAlign.Right
+            ),
             colors = TextFieldDefaults.colors(
                 focusedTextColor = Color.White,
                 unfocusedTextColor = Color.White,
@@ -61,7 +77,7 @@ fun SearchSection(onSearch: (String) -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF39C12)),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
-            Text("Search", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("جستجو", fontFamily = persianFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

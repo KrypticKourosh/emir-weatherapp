@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.amirreza.weatherapp.data.model.WeatherResponse
+import com.amirreza.weatherapp.ui.theme.persianFontFamily
 import kotlin.math.roundToInt
 
 @Composable
@@ -60,7 +61,7 @@ fun WeatherInfoCard(data: WeatherResponse, city: String) {
             ) {
                 Text(
                     text = city.replaceFirstChar { it.uppercase() },
-                    style = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                    style = TextStyle(fontFamily = persianFontFamily, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AsyncImage(
@@ -70,19 +71,19 @@ fun WeatherInfoCard(data: WeatherResponse, city: String) {
                 )
                 Text(
                     text = "${data.main.temp.roundToInt()}°",
-                    style = TextStyle(fontSize = 90.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, letterSpacing = (-0.05).em)
+                    style = TextStyle(fontFamily = persianFontFamily, fontSize = 90.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, letterSpacing = (-0.05).em)
                 )
                 Text(
-                    text = data.weather.firstOrNull()?.description?.replaceFirstChar { it.uppercase() } ?: "Unknown",
-                    style = TextStyle(fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Bold),
+                    text = data.weather.firstOrNull()?.description?.replaceFirstChar { it.uppercase() } ?: "نامشخص",
+                    style = TextStyle(fontFamily = persianFontFamily, fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Bold),
                 )
                 Spacer(modifier = Modifier.height(32.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceAround
                 ) {
-                    InfoItem(title = "Feels Like", value = "${data.main.feels_like.roundToInt()}°C")
-                    InfoItem(title = "Humidity", value = "${data.main.humidity}%")
+                    InfoItem(title = "دمای حسی", value = "${data.main.feels_like.roundToInt()}°C")
+                    InfoItem(title = "رطوبت", value = "${data.main.humidity}%")
                 }
             }
         }
@@ -92,8 +93,8 @@ fun WeatherInfoCard(data: WeatherResponse, city: String) {
 @Composable
 fun InfoItem(title: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = title, style = TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp, fontWeight = FontWeight.Bold))
+        Text(text = title, style = TextStyle(fontFamily = persianFontFamily, color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp, fontWeight = FontWeight.Bold))
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = value, style = TextStyle(color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold))
+        Text(text = value, style = TextStyle(fontFamily = persianFontFamily, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold))
     }
 }
