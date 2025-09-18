@@ -1,13 +1,15 @@
 package com.amirreza.weatherapp.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -17,18 +19,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.amirreza.weatherapp.ui.theme.persianFontFamily
 
+@OptIn(ExperimentalComposeUiApi::class) // Required for LocalSoftwareKeyboardController
 @Composable
 fun SearchSection(onSearch: (String) -> Unit) {
     var city by remember { mutableStateOf("") }
+    val keyboardController = LocalSoftwareKeyboardController.current // Controller to hide the keyboard
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -44,6 +52,7 @@ fun SearchSection(onSearch: (String) -> Unit) {
             ),
             modifier = Modifier.padding(bottom = 16.dp)
         )
+
         OutlinedTextField(
             value = city,
             onValueChange = { city = it },
@@ -51,7 +60,6 @@ fun SearchSection(onSearch: (String) -> Unit) {
             placeholder = { Text("مثال: تهران") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            // Changed: Added shape for rounder corners
             shape = RoundedCornerShape(16.dp),
             textStyle = TextStyle(
                 fontFamily = persianFontFamily,
@@ -69,22 +77,33 @@ fun SearchSection(onSearch: (String) -> Unit) {
                 unfocusedLabelColor = Color.LightGray,
                 focusedIndicatorColor = Color.White,
                 unfocusedIndicatorColor = Color.LightGray,
-            )
+            ),
+            // Added: Tell the keyboard to show a "Search" button
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            // Added: Define the action to perform when the keyboard's search button is pressed
+            keyboardActions = KeyboardActions(
+                onSearch = {
+                    if (city.isNotBlank()) {
+                        onSearch(city)
+                        keyboardController?.hide() // Hide the keyboard
+                    }
+                }
+            ),
+            trailingIcon = {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = "Search Icon",
+                    tint = Color.White,
+                    modifier = Modifier
+                        .clickable {
+                            if (city.isNotBlank()) {
+                                onSearch(city)
+                                keyboardController?.hide() // Also hide keyboard on icon click
+                            }
+                        }
+                        .graphicsLayer(scaleX = -1f)
+                )
+            }
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        Button(
-            onClick = { if (city.isNotBlank()) onSearch(city) },
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFE0B2)),
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
-        ) {
-            Text(
-                text = "جستجو",
-                fontFamily = persianFontFamily,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF004D40)
-            )
-        }
     }
 }
