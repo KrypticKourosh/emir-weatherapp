@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -24,16 +26,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.amirreza.weatherapp.viewmodel.WeatherUiState
 import com.amirreza.weatherapp.viewmodel.WeatherViewModel
 import com.amirreza.weatherapp.ui.components.ErrorMessage
 import com.amirreza.weatherapp.ui.components.InfoMessage
 import com.amirreza.weatherapp.ui.components.SearchSection
-import com.amirreza.weatherapp.ui.components.ShimmerLoadingCard
 import com.amirreza.weatherapp.ui.components.WeatherInfoCard
 import com.amirreza.weatherapp.ui.theme.WeatherappTheme
+import com.amirreza.weatherapp.ui.theme.persianFontFamily
 
 class MainActivity : ComponentActivity() {
     private val viewModel: WeatherViewModel by viewModels()
@@ -47,11 +53,10 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxSize()
                             .background(
-                                // Changed: Updated gradient to a teal/turquoise palette
                                 Brush.verticalGradient(
                                     colors = listOf(
-                                        Color(0xFF26A69A), // Medium Teal
-                                        Color(0xFF004D40)  // Dark Teal
+                                        Color(0xFF26A69A),
+                                        Color(0xFF004D40)
                                     )
                                 )
                             )
@@ -86,11 +91,33 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
             }, label = "Content Animation"
         ) { state ->
             when (state) {
-                is WeatherUiState.Loading -> ShimmerLoadingCard()
+                // Changed: Replaced ShimmerLoadingCard with a CircularProgressIndicator
+                is WeatherUiState.Loading -> CircularProgressIndicator(color = Color.White)
                 is WeatherUiState.Success -> WeatherInfoCard(data = state.data, city = state.city)
                 is WeatherUiState.Error -> ErrorMessage(message = state.message)
                 is WeatherUiState.Empty -> InfoMessage(message = "")
             }
         }
     }
+}
+
+// These are here because we previously deleted the StatusComposables.kt file
+@Composable
+fun ErrorMessage(message: String) {
+    Text(
+        text = message,
+        color = Color(0xFFFADBD8),
+        style = TextStyle(fontFamily = persianFontFamily, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+        modifier = Modifier.padding(16.dp)
+    )
+}
+
+@Composable
+fun InfoMessage(message: String) {
+    Text(
+        text = message,
+        color = Color.White.copy(alpha = 0.8f),
+        style = TextStyle(fontFamily = persianFontFamily, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+        modifier = Modifier.padding(16.dp)
+    )
 }
