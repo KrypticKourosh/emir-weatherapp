@@ -8,6 +8,8 @@ import com.amirreza.weatherapp.data.model.WeatherResponse
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 class WeatherViewModel : ViewModel() {
 
@@ -18,10 +20,8 @@ class WeatherViewModel : ViewModel() {
     private val apiKey = "f45ac5892f8cecc1cd09035544542f54"
 
     fun fetchWeather(city: String) {
-        // 1. Trim whitespace from the input city string.
         val cleanCity = city.trim()
 
-        // 2. Perform the blank check here instead of in the UI.
         if (cleanCity.isBlank()) {
             return
         }
@@ -29,13 +29,26 @@ class WeatherViewModel : ViewModel() {
         _weatherState.value = WeatherUiState.Loading
         viewModelScope.launch {
             try {
-                // 3. Use the cleaned city name for the API call.
                 val response = repository.getWeather(cleanCity, apiKey)
-                // 4. Use the cleaned city name for the success state.
                 _weatherState.value = WeatherUiState.Success(response, cleanCity)
-            } catch (e: Exception) {
-                _weatherState.value = WeatherUiState.Error("Failed to fetch data: ${e.message}")
             }
+            // Start of the new, detailed error handling
+            catch (e: HttpException) {
+                // This block handles server response errors (e.g., 404, 401)
+                val errorMessage = when (e.code()) {
+                    404 -> "شهر مورد نظر یافت نشد."
+                    401 -> "کلید API نامعتبر است."
+                    else -> "خطای سرور: ${e.code()}"
+                }
+                _weatherState.value = WeatherUiState.Error(errorMessage)
+            } catch (e: IOException) {
+                // This block handles network connectivity errors (e.g., no internet)
+                _weatherState.value = WeatherUiState.Error("خطای شبکه. لطفاً اتصال اینترنت خود را بررسی کنید.")
+            } catch (e: Exception) {
+                // This is a general catch-all for any other unexpected errors
+                _weatherState.value = WeatherUiState.Error("یک خطای پیش‌بینی نشده رخ داد.")
+            }
+            // End of the new error handling
         }
     }
 }
